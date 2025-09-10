@@ -154,20 +154,6 @@ showColor(Color.Red);
  orderPizza(PizzaSize.Small);
 
 
-/*
-Exercise 3: 
- Create an enum Role with values: Admin, User, Guest. 
- Write a function printRole that checks the role: 
-
-Admin → "You have full access" 
-
-User → "You have limited access" 
-
-Guest → "You have guest access" 
-
- 
-*/
-
 
 enum Role{
     Admin = "You have full acces",
@@ -183,3 +169,39 @@ function printRole(role:Role): void{
 }
 
 printRole(Role.Admin);
+
+
+
+
+ function wrapInArray<T>(item: T): T[]{
+    return [item];
+ }
+
+
+const result = wrapInArray("cat");
+console.log(result); 
+
+
+
+ function firstItem<T>(item:T):T{
+    return item[0];
+ } 
+
+ const firstNumber = firstItem([1, 2, 3]);
+console.log(firstNumber);
+
+
+/* Exercise 3: 
+ Write a generic function swap<T> that takes two items and returns them in reverse order inside an array. 
+ Example: swap("hello", "world") → ["world", "hello"] */
+
+
+ function Swap<T>(item1: T, item2:T): T[]{
+    return[item2, item1];
+    
+
+
+ }
+
+ const swappedStrings = Swap("hello", "world");
+console.log(swappedStrings);
